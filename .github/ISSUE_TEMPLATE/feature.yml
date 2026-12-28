@@ -1,6 +1,7 @@
 name: Feature
-description: Request a concrete change in supported software behavior.
-labels: [enhancement]
+description: New or changed code behavior.
+title: "<component>: <behavior>"
+labels: ["enhancement"]
 body:
   - type: dropdown
     id: component
@@ -11,20 +12,21 @@ body:
         - Operation registry
         - HTTP client
         - Configuration and launchers
-        - Packaging and documentation
+        - Shared / stack
     validations:
       required: true
   - type: textarea
     id: behavior
     attributes:
-      label: Inputs and resulting behavior
-      description: Use generic examples without client names, data or private connection details.
+      label: Behavior
+      description: What the software should do, in terms of inputs and outputs.
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
-      description: Checkable behavior and the offline tests that prove it.
+      description: Checkable statements, including the tests that prove them.
+      placeholder: "- [ ] ..."
     validations:
       required: true

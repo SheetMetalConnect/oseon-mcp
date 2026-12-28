@@ -1,0 +1,31 @@
+name: Deployment
+description: A specific software or environment change to roll out.
+title: "Deploy <component> <version> to <environment>"
+labels: ["deployment"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - MCP server
+        - Operation registry
+        - HTTP client
+        - Configuration and launchers
+        - Shared / stack
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Change
+      description: Versions, configuration keys (as ${VAR} names) and migrations involved. Never secrets, hosts or ports.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How the change is checked after rollout.
+    validations:
+      required: true
