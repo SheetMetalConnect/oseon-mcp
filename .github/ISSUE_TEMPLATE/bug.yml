@@ -1,42 +1,45 @@
 name: Bug
-description: Report observed software behavior that differs from its contract.
-labels: [bug]
+description: Software behaves differently from what it should.
+title: "<component>: <short observed problem>"
+labels: ["bug"]
 body:
   - type: dropdown
     id: component
     attributes:
-      label: Component
+      label: Affected component
       options:
         - MCP server
         - Operation registry
         - HTTP client
         - Configuration and launchers
-        - Packaging and documentation
+        - Shared / stack
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Package version or commit
+      label: Version
+      description: Component version or commit where you saw it.
+      placeholder: "1.2.3 or abc1234"
     validations:
       required: true
   - type: textarea
     id: observed
     attributes:
-      label: Observed behavior
-      description: Use synthetic examples only. Exclude client names, payloads, credentials and private connection details.
+      label: Observed
+      description: What happened. Paste log lines or payloads without secrets, hosts or ports.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
+      label: Expected
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Offline reproduction
-      description: Steps or a synthetic fixture that reproduces the problem.
+      label: Reproduction
+      description: Steps, fixture or sample that shows it.
     validations:
       required: true

@@ -1,12 +1,18 @@
-<p align="center"><img src="docs/assets/banner.svg" alt="Oseon MCP" width="100%"></p>
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="oseon-mcp" width="100%">
+</p>
 
-# Oseon MCP
+<h1 align="center">oseon-mcp</h1>
 
-Ask an MCP agent about Oseon work orders, manufacturing nestings, stock and remainder sheets. The server uses MCP Python SDK v2, loads a locally supplied Swagger 2.0 file and starts in read-only mode.
+Ask an AI assistant which orders are late, which nestings are planned or where the remainder sheets are, and let it look that up in Oseon. An educational example of putting MCP on top of an existing REST API. It starts read-only; write access can change manufacturing data.
 
-**Use at your own risk. This educational software carries no warranty. Write access can change manufacturing data.**
+| Repository | Responsibility |
+|---|---|
+| oseon-mcp · you are here | MCP server that works from a locally supplied Oseon API file |
+| [🔌 Official MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Server and client protocol implementation |
+| [🏭 eryxon-flow](https://github.com/SheetMetalConnect/eryxon-flow) | Open MES example with its own MCP server |
 
-Related software: [🔌 Official MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) provides the server and client protocol implementation.
+## How it works
 
 ```mermaid
 flowchart LR
@@ -19,37 +25,21 @@ flowchart LR
     S --> H
 ```
 
-## Core workflows
-
-- **Work orders:** “Show the first page of production work orders.”
-- **Nestings:** “Which manufacturing orders are listed for our workplaces?”
-- **Stock:** “What stock does Oseon show for this article?”
-- **Remainder sheets:** “Which remainder sheets have positive stock, and where are they?”
-
-Four direct tools handle these questions through declared GET operations. Three generic tools discover, describe and invoke other operations in the local API file. See [tool inputs and result limits](docs/usage.md).
-
-## Scope
-
-The generic tools register every supported REST method/path pair in the supplied Swagger 2.0 file. Registration and offline request tests do not establish that each operation works on a particular installation. The four direct tools were exercised with read-only API requests on one installation; their results depend on that installation's data and permissions. The API may limit unfiltered stock and raw-sheet lists, so a remainder-sheet result does not prove complete inventory coverage. Writes require explicit startup opt-in and have not been tested against a live system. SQL access and creating nestings are outside this connector's current scope.
+## Use
 
 | Guide | Contents |
 |---|---|
-| [Install and configure](docs/setup.md) | Local API file, authentication and MCP host setup |
-| [Use the tools](docs/usage.md) | Core workflows, generic operations and result limits |
-| [Testing and contribution](CONTRIBUTING.md) | Offline tests and private-file coverage |
-| [Implementation](ARCHITECTURE.md) | Source ownership and request flow |
-| [Changelog](CHANGELOG.md) | Package behavior changes |
-
-First action, from the checkout with Python 3.10+ and uv installed:
+| [Install and configure](docs/setup.md) | Install and configure |
+| [Implementation](ARCHITECTURE.md) and [changelog](CHANGELOG.md) | Components and changelogs |
+| [Testing and contribution](CONTRIBUTING.md) | Reproducible checks |
+| [Use the tools](docs/usage.md) and [recover](docs/setup.md#safety-and-recovery) | Operate and recover |
 
 ```sh
 uv sync --locked
 ```
 
-## About
+## Disclaimer
 
-Built by [Luke van Enkhuizen](https://vanenkhuizen.com) to demonstrate AI + manufacturing integration.
+Shared as an open-source contribution under the [MIT licence](LICENSE), as is and without warranty of any kind. Things can change without notice. TRUMPF, Oseon and other product names are trademarks of their respective owners; naming them implies no affiliation or endorsement. Everything here is generic and contains no customer-specific information.
 
-**No TRUMPF affiliation** — Educational project using public API documentation. TRUMPF owns Oseon and its API documentation; this repository does not distribute that documentation.
-
-**MIT License** — [License terms](LICENSE) | **v2.0.1** — Runtime API registry, MCP SDK v2 adapter and read-only workflows.
+For customer-specific requests, contact [Sheet Metal Connect](https://sheetmetalconnect.com/contact).
