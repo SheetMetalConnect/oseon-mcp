@@ -10,7 +10,6 @@ Ask an AI assistant which orders are late, which nestings are planned or where t
 |---|---|
 | oseon-mcp · you are here | MCP server that works from a locally supplied Oseon API file |
 | [🔌 Official MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Server and client protocol implementation |
-| [🏭 eryxon-flow](https://github.com/SheetMetalConnect/eryxon-flow) | Open MES example with its own MCP server |
 
 ## How it works
 
